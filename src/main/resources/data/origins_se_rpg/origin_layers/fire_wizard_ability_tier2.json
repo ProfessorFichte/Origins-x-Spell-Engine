@@ -1,0 +1,18 @@
+{
+	"order": 10,
+	"name": "Fire Wizard Tier 2 Spell",
+	"gui_title": {
+		"choose_origin": "Choose a spell."
+	},
+	"origins": [
+		{
+			"condition": {
+				"type": "origins:origin",
+				"origin": "origins_se_rpg:fire_wizard"
+			},
+			"origins": [
+				"origins_se_rpg:wizards_fire_breath"
+			]
+		}
+	]
+}

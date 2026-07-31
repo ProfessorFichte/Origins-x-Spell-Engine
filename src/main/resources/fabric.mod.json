@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "origins_se",
+	"version": "${version}",
+	"name": "Origins x Spell Engine",
+	"description": "Adds Origins power types that grant players access to Spell Engine spells and spell pools.",
+	"authors": [
+		"Me!"
+	],
+	"contact": {
+	},
+	"license": "MIT",
+	"icon": "assets/origins_se/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.origins_se.OriginsXSpellEngine"
+		],
+		"client": [
+			"com.origins_se.client.OriginsXSpellEngineClient"
+		],
+		"fabric-datagen": [
+			"com.origins_se.client.OriginsXSpellEngineDataGenerator"
+		]
+	},
+	"mixins": [
+		"origins_se.client.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"spell_engine": "*",
+		"apoli": "*",
+		"origins": "*"
+	}
+}
