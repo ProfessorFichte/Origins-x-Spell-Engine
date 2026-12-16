@@ -2,7 +2,7 @@
 	"schemaVersion": 1,
 	"id": "origins_se",
 	"version": "${version}",
-	"name": "Origins x Spell Engine",
+	"name": "Origins x Spell Engine (RPG Series Tweaks)",
 	"description": "Adds Origins power types that grant players access to Spell Engine spells and spell pools.",
 	"authors": [
 		"Fichte"

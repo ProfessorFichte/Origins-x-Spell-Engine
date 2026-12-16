@@ -1,6 +1,7 @@
 {
 	"powers": [
-		"origins_se_example:wizards_fire_item_reward"
+		"origins_se_example:wizards_fire_item_reward",
+		"origins_se_example:fire_wizard_spell_pool"
 	],
 	"icon": {
 		"id": "wizards:fire_robe_head"

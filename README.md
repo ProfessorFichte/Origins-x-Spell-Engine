@@ -1,5 +1,5 @@
 <div align="center" style="text-align:center">
-<!-- IMAGE: .media/images/origins_se_banner.png | Origins x Spell Engine -->
+<img src="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/blob/1.21.1/.media/images/origins_spell_engine_banner.png?raw=true" alt="Origins x Spell Engine">
 <h1>Hand out Spell Engine spells through Origins!</h1>
 <a href="https://www.curseforge.com/minecraft/mc-mods/origins-x-spell-engine"><img src="https://img.shields.io/badge/curseforge-black?style=for-the-badge&amp;logo=curseforge&amp;labelColor=black&amp;color=grey" alt="CurseForge"></a> <a href="https://modrinth.com/mod/origins-x-spell-engine"><img src="https://img.shields.io/badge/modrinth-black?style=for-the-badge&amp;logo=modrinth&amp;labelColor=black&amp;color=grey" alt="Modrinth"></a> <a href="https://discord.com/invite/AShKd5XrTu"><img src="https://img.shields.io/discord/1209063880790376468?style=for-the-badge&amp;logo=discord&amp;label=discord&amp;labelColor=black&amp;color=grey" alt="Discord"></a> <a href="https://ko-fi.com/fichteee"><img src="https://img.shields.io/badge/donations-black?style=for-the-badge&amp;logo=kofi&amp;labelColor=black&amp;color=grey" alt="Ko-fi"></a> <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine"><img src="https://img.shields.io/badge/github-black?style=for-the-badge&amp;logo=github&amp;labelColor=black&amp;color=grey" alt="GitHub"></a>
 </div>
@@ -41,7 +41,7 @@ Origins x Spell Engine is an add-on for datapack and modpack makers. It adds two
 * The origin screen shows the granted spells as icon badges with the Spell Engine tooltip
 
 <div align="center" style="text-align:center">
-<!-- IMAGE: .media/images/origins_se_badges.png | Spell badges on the origin screen -->
+<img src="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/blob/1.21.1/.media/images/spell_providing_origin.png?raw=true" alt="Origin screen with spell icon badges">
 </div>
 
 ### Power Types
@@ -64,7 +64,7 @@ Both accept a normal `condition`. A missing spell tag grants nothing and logs a 
 
 ### Example Datapack
 
-If you need guidance, for creating your own origin with a spell, here is an example datapack: <a href="https://discord.com/invite/AShKd5XrTu">Fire Wizard Example</a>
+If you need guidance, for creating your own origin with a spell, here is an example datapack: <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/tree/1.21.1/src/main/resources/resourcepacks/fire_wizard_example">Fire Wizard Example</a>
 
 ### For Developers
 
