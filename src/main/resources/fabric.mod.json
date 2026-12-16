@@ -5,9 +5,12 @@
 	"name": "Origins x Spell Engine",
 	"description": "Adds Origins power types that grant players access to Spell Engine spells and spell pools.",
 	"authors": [
-		"Me!"
+		"Fichte"
 	],
 	"contact": {
+		"homepage": "https://github.com/ProfessorFichte/Origins-x-Spell-Engine",
+		"sources": "https://github.com/ProfessorFichte/Origins-x-Spell-Engine",
+		"issues": "https://github.com/ProfessorFichte/Origins-x-Spell-Engine/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/origins_se/icon.png",
@@ -31,8 +34,16 @@
 		"minecraft": "~1.21.1",
 		"java": ">=21",
 		"fabric-api": "*",
-		"spell_engine": "*",
-		"apoli": "*",
-		"origins": "*"
+		"spell_engine": ">=1.10.9 <1.11",
+		"apoli": ">=2.12.0-pre.2",
+		"origins": ">=1.13.0-pre.2"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/AShKd5XrTu",
+				"modmenu.kofi": "https://ko-fi.com/fichteee"
+			}
+		}
 	}
 }

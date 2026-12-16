@@ -19,7 +19,7 @@ public class OriginsSePowerTypes {
     }
 
     private static <T extends PowerType> PowerConfiguration<T> register(PowerConfiguration<T> config) {
-        //noinspection unchecked
+        @SuppressWarnings("unchecked")
         PowerConfiguration<PowerType> casted = (PowerConfiguration<PowerType>) config;
         Registry.register(ApoliRegistries.POWER_TYPE, casted.id(), casted);
         return config;

@@ -1,6 +1,6 @@
 {
 	"powers": [
-		"origins_se_rpg:wizards_fire_breath_spell"
+		"origins_se_example:wizards_fire_breath_spell"
 	],
 	"icon": {
 		"id": "wizards:wand_fire"

@@ -1,5 +1,6 @@
 package com.origins_se.power;
 
+import com.origins_se.OriginsXSpellEngine;
 import io.github.apace100.apoli.condition.EntityCondition;
 import io.github.apace100.apoli.data.TypedDataObjectFactory;
 import io.github.apace100.apoli.power.PowerConfiguration;
@@ -7,18 +8,18 @@ import io.github.apace100.apoli.power.type.PowerType;
 import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.calio.data.SerializableDataType;
 import io.github.apace100.calio.data.SerializableDataTypes;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
+import net.minecraft.world.World;
 import net.spell_engine.api.spell.container.SpellContainer;
-import net.spell_engine.api.spell.registry.SpellRegistry;
-import net.spell_engine.internals.container.SpellContainerSource;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 // Grants every spell in a Spell Engine spell tag (e.g. "wizards:spell_book/frost")
-public class SpellPoolAccessPowerType extends PowerType {
+public class SpellPoolAccessPowerType extends SpellGrantPowerType {
 
     public record ProvideSpellPool(Identifier spellTag) {
         public static final SerializableDataType<ProvideSpellPool> DATA_TYPE = SerializableDataType.compound(
@@ -41,6 +42,8 @@ public class SpellPoolAccessPowerType extends PowerType {
     public static final PowerConfiguration<SpellPoolAccessPowerType> CONFIGURATION =
             PowerConfiguration.of(OriginsSePowerTypes.id("spell_pool_access"), DATA_FACTORY);
 
+    private static final Set<Identifier> WARNED_TAGS = ConcurrentHashMap.newKeySet();
+
     private final ProvideSpellPool provideSpellPool;
 
     public SpellPoolAccessPowerType(ProvideSpellPool provideSpellPool, Optional<EntityCondition> condition) {
@@ -48,40 +51,29 @@ public class SpellPoolAccessPowerType extends PowerType {
         this.provideSpellPool = provideSpellPool;
     }
 
-    private String containerKey() {
-        return "origins_se:spell_pool_access/" + provideSpellPool.spellTag();
-    }
-
     public Identifier spellTag() {
         return provideSpellPool.spellTag();
     }
 
     @Override
+    public String grantKey() {
+        return "origins_se:spell_pool_access/" + provideSpellPool.spellTag();
+    }
+
+    @Override
+    public SpellContainer createContainer(World world) {
+        var spellIds = spellsInTag(world, spellTag());
+        if (spellIds.isEmpty()) {
+            if (!world.isClient() && WARNED_TAGS.add(spellTag())) {
+                OriginsXSpellEngine.LOGGER.warn("Spell tag {} doesn't exist, the power grants no spells", spellTag());
+            }
+            return containerOf(List.of());
+        }
+        return containerOf(spellIds.get().stream().map(Identifier::toString).toList());
+    }
+
+    @Override
     public @NotNull PowerConfiguration<?> getConfig() {
         return OriginsSePowerTypes.SPELL_POOL_ACCESS;
-    }
-
-    @Override
-    public void onInit() {
-        if (!(getHolder() instanceof PlayerEntity player)) {
-            return;
-        }
-        var spellIds = SpellRegistry.entries(player.getWorld(), provideSpellPool.spellTag()).stream()
-                .map(entry -> entry.getKey().orElseThrow().getValue().toString())
-                .toList();
-        var containers = ((SpellContainerSource.Owner) player).serverSideSpellContainers();
-        containers.put(containerKey(), new SpellContainer(
-                SpellContainer.ContentType.CONTAINED, "", "", "", spellIds.size(), spellIds, 0));
-        SpellContainerSource.setDirtyServerSide(player);
-    }
-
-    @Override
-    public void onRemoved() {
-        if (!(getHolder() instanceof PlayerEntity player)) {
-            return;
-        }
-        var containers = ((SpellContainerSource.Owner) player).serverSideSpellContainers();
-        containers.remove(containerKey());
-        SpellContainerSource.setDirtyServerSide(player);
     }
 }

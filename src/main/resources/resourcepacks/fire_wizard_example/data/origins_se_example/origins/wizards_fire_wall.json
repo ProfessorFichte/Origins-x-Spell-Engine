@@ -1,6 +1,6 @@
 {
 	"powers": [
-		"origins_se_rpg:wizards_fire_wall_spell"
+		"origins_se_example:wizards_fire_wall_spell"
 	],
 	"icon": {
 		"id": "wizards:staff_netherite_fire"
@@ -9,5 +9,5 @@
 	"impact": 0,
 	"unchoosable": false,
 	"name": "Wall of Flame",
-	"description": "Conjure a wall of fire burn your enemies."
+	"description": "Conjure a wall of fire to burn your enemies."
 }

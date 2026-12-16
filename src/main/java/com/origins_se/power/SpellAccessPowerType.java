@@ -7,17 +7,16 @@ import io.github.apace100.apoli.power.type.PowerType;
 import io.github.apace100.calio.data.SerializableData;
 import io.github.apace100.calio.data.SerializableDataType;
 import io.github.apace100.calio.data.SerializableDataTypes;
-import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.util.Identifier;
+import net.minecraft.world.World;
 import net.spell_engine.api.spell.container.SpellContainer;
-import net.spell_engine.internals.container.SpellContainerSource;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 import java.util.Optional;
 
-// Grants the player a single spell regardless of what they're holding
-public class SpellAccessPowerType extends PowerType {
+// Grants the player a single spell
+public class SpellAccessPowerType extends SpellGrantPowerType {
 
     public record ProvideSpell(Identifier spellId) {
         public static final SerializableDataType<ProvideSpell> DATA_TYPE = SerializableDataType.compound(
@@ -47,38 +46,22 @@ public class SpellAccessPowerType extends PowerType {
         this.provideSpell = provideSpell;
     }
 
-    private String containerKey() {
-        return "origins_se:spell_access/" + provideSpell.spellId();
-    }
-
     public Identifier spellId() {
         return provideSpell.spellId();
     }
 
     @Override
+    public String grantKey() {
+        return "origins_se:spell_access/" + provideSpell.spellId();
+    }
+
+    @Override
+    public SpellContainer createContainer(World world) {
+        return containerOf(List.of(provideSpell.spellId().toString()));
+    }
+
+    @Override
     public @NotNull PowerConfiguration<?> getConfig() {
         return OriginsSePowerTypes.SPELL_ACCESS;
-    }
-
-    @Override
-    public void onInit() {
-        if (!(getHolder() instanceof PlayerEntity player)) {
-            return;
-        }
-        var containers = ((SpellContainerSource.Owner) player).serverSideSpellContainers();
-        containers.put(containerKey(), new SpellContainer(
-                SpellContainer.ContentType.CONTAINED, "", "", "", 1,
-                List.of(provideSpell.spellId().toString()), 0));
-        SpellContainerSource.setDirtyServerSide(player);
-    }
-
-    @Override
-    public void onRemoved() {
-        if (!(getHolder() instanceof PlayerEntity player)) {
-            return;
-        }
-        var containers = ((SpellContainerSource.Owner) player).serverSideSpellContainers();
-        containers.remove(containerKey());
-        SpellContainerSource.setDirtyServerSide(player);
     }
 }

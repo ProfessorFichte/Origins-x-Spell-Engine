@@ -1,7 +1,7 @@
 {
 	"type": "origins_se:spell_access",
-	"name": "Fire Wall Spell",
-	"description": "Grants access to the Fire Wall spell.",
+	"name": "Fire Breath Spell",
+	"description": "Grants access to the Fire Breath spell.",
 	"provide_spell": {
 		"spell_id": "wizards:fire_breath"
 	}

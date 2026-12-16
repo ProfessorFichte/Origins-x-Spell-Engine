@@ -1,6 +1,6 @@
 {
 	"powers": [
-		"origins_se_rpg:wizards_fire_meteor_spell"
+		"origins_se_example:wizards_fire_meteor_spell"
 	],
 	"icon": {
 		"id": "wizards:staff_fire"

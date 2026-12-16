@@ -1,8 +1,7 @@
 plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
 	id 'maven-publish'
-	id 'com.modrinth.minotaur' version '2.+'
-	id 'com.github.breadmoirai.github-release' version '2.4.1'
+	id "me.modmuss50.mod-publish-plugin" version "2.1.1"
 }
 
 version = project.mod_version
@@ -12,6 +11,10 @@ repositories {
 	mavenCentral()
 	maven { url 'https://maven.kosmx.dev/' }
 	maven { url 'https://maven.shedaniel.me/' }
+	maven {
+		name = 'Ladysnake'
+		url = 'https://maven.ladysnake.org/releases'
+	}
 	maven {
 		name = 'QuiltMC'
 		url = 'https://maven.quiltmc.org/repository/release'
@@ -34,30 +37,30 @@ loom {
 fabricApi {
 	configureDataGeneration {
 		client = true
+		modId = "origins_se"
 	}
 }
 
 dependencies {
-	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
 	modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
-	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Spell Engine (the framework this add-on integrates with)
 	modImplementation "maven.modrinth:spell-engine:${project.spell_engine_version}"
 	modImplementation "maven.modrinth:spell-power:${project.spell_power_version}"
 	modImplementation("maven.modrinth:tiny-config:${project.tiny_config_version}-fabric")
 
-	// Origins (this add-on provides new power types for it)
 	modImplementation "maven.modrinth:origins:${project.origins_version}"
-	// Apoli/Calio aren't published anywhere at the version Origins bundles (JitPack chokes on the
-	// "+" in the version string), so these are extracted from the Origins jar and vendored in libs/.
-	// Compile-time only - Fabric Loader loads Origins' own nested copies at runtime.
+	// Apoli/Calio jars extracted from the Origins jar into libs/, Maven resolution fails on the "+" in the version.
+	// Compile-time only, Loader uses Origins' nested copies at runtime.
 	modApi files("libs/apoli-2.12.0-pre.2-mc.1.21.1.jar")
 	modApi files("libs/calio-1.14.0-mc.1.21.x.jar")
+	// Apoli's power component interface extends these. Players get them from Origins' jar,
+	// but the dev run doesn't unpack Origins' nested jars, so they're needed here too.
+	modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-base:${project.cca_version}"
+	modImplementation "org.ladysnake.cardinal-components-api:cardinal-components-entity:${project.cca_version}"
 
 	// Origins needs playerabilitylib + cloth-config2, Spell Engine needs cloth-config + playeranimator.
 	// Neither pulls them in transitively, so they're declared here.
@@ -85,9 +88,6 @@ tasks.withType(JavaCompile).configureEach {
 }
 
 java {
-	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
-	// if it is present.
-	// If you remove this line, sources will not be generated.
 	withSourcesJar()
 
 	sourceCompatibility = JavaVersion.VERSION_21
@@ -103,81 +103,75 @@ jar {
 	}
 }
 
-// configure the maven publication
 publishing {
 	publications {
 		create("mavenJava", MavenPublication) {
 			from components.java
 		}
 	}
-
-	// See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
-	repositories {
-		// Add repositories to publish to here.
-		// Notice: This block does NOT have the same function as the block in the top level.
-		// The repositories here will be used for publishing your artifact, not for
-		// retrieving dependencies.
-	}
 }
 
-// Returns the most recent section (topmost "# ..." heading) of CHANGELOG.md, used as release notes.
 def changelog_last_section() {
 	def changelogFile = rootProject.file('CHANGELOG.md')
 	if (!changelogFile.exists()) {
 		return "No changelog available"
 	}
 	def content = changelogFile.text
-	def sections = content.split(/(?m)(?=^## )/)
-	def recentSection = sections.find { it.trim().startsWith('##') }
-	return recentSection != null ? recentSection.trim() : "No changelog available"
+	def releases = content.split(/(?m)(?=^## \[)/).findAll { it.startsWith('## [') && !it.startsWith('## [Unreleased]') }
+	if (releases) {
+		return releases.first().replaceAll(/(?m)^\[[^\]]+\]: .*$/, '').trim()
+	}
+	return "No changelog available"
 }
 
-def release_type = project.hasProperty('release_type') ? project.property('release_type') : 'release'
+def releaseTypeName = (project.findProperty('release_type') ?: 'beta').toString()
+def releaseVersion = "${project.version}+${project.minecraft_version}-fabric"
 
-tasks.register('publishMod') {
-	group = 'publishing'
-	description = 'Publishes the mod to Modrinth and GitHub Releases'
-	dependsOn(tasks.remapJar)
-	if (System.getenv("MODRINTH_API_KEY")) {
-		finalizedBy(tasks.modrinth)
-	}
-	if (System.getenv("GH_API_KEY")) {
-		finalizedBy(tasks.githubRelease)
-	}
+tasks.register("publishMod") {
+	dependsOn(build)
+	finalizedBy(tasks.named("publishMods"))
 }
 
-if (System.getenv("MODRINTH_API_KEY")) {
+publishMods {
+	file = remapJar.archiveFile
+	changelog = providers.environmentVariable("MOD_CHANGELOG").orElse(providers.provider { changelog_last_section() })
+	type = releaseTypeName == "release" ? me.modmuss50.mpp.ReleaseType.STABLE
+			: releaseTypeName == "alpha" ? me.modmuss50.mpp.ReleaseType.ALPHA
+			: me.modmuss50.mpp.ReleaseType.BETA
+	version = releaseVersion
+	displayName = releaseVersion
+	modLoaders.add("fabric")
+
+	curseforge {
+		projectId = providers.environmentVariable("CURSEFORGE_PROJECT_ID")
+		accessToken = providers.environmentVariable("CURSEFORGE_API_KEY")
+		minecraftVersions.add(project.minecraft_version)
+		client = true
+		server = true
+		changelogType = "markdown"
+		requires("origins", "spell-engine", "fabric-api")
+	}
+
 	modrinth {
-		token = System.getenv("MODRINTH_API_KEY")
-		projectId = System.getenv("MODRINTH_PROJECT_ID")
-		versionName = "${version}"
-		versionNumber = "${version}"
-		versionType = release_type
-		uploadFile = remapJar
-		gameVersions = ["${project.minecraft_version}"]
-		loaders = ["fabric"]
-		changelog = changelog_last_section()
-		dependencies {
-			required.project 'spell-engine'
-			required.project 'origins'
-		}
+		environment = me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment.CLIENT_AND_SERVER
+		projectId = providers.environmentVariable("MODRINTH_PROJECT_ID").orElse(providers.environmentVariable("MODRINTH_PROJECT_RAW_ID"))
+		accessToken = providers.environmentVariable("MODRINTH_API_KEY")
+		minecraftVersions.add(project.minecraft_version)
+		requires { slug = "origins" }
+		requires { slug = "spell-engine" }
+		requires { slug = "fabric-api" }
 	}
-	tasks.modrinth.dependsOn remapJar
+
+	github {
+		repository = providers.environmentVariable("GH_OWNER")
+				.zip(providers.environmentVariable("GH_REPO")) { owner, repo -> "$owner/$repo" }
+		accessToken = providers.environmentVariable("GH_API_KEY")
+		tagName = releaseVersion
+		commitish = providers.environmentVariable("GITHUB_SHA")
+	}
 }
 
-if (System.getenv("GH_API_KEY")) {
-	githubRelease {
-		token System.getenv("GH_API_KEY")
-		owner System.getenv("GH_OWNER")
-		repo System.getenv("GH_REPO")
-		tagName "${version}"
-		targetCommitish System.getenv("GH_BRANCH")
-		releaseName "Release ${version}"
-		generateReleaseNotes false
-		body changelog_last_section()
-		draft false
-		prerelease false
-		releaseAssets remapJar.archiveFile
-	}
-	tasks.githubRelease.dependsOn remapJar
+// Must sit after the publishMods block.
+tasks.named("publishGithub") {
+	mustRunAfter(tasks.named("publishCurseforge"), tasks.named("publishModrinth"))
 }

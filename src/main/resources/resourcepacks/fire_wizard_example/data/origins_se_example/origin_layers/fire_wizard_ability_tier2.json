@@ -8,10 +8,10 @@
 		{
 			"condition": {
 				"type": "origins:origin",
-				"origin": "origins_se_rpg:fire_wizard"
+				"origin": "origins_se_example:fire_wizard"
 			},
 			"origins": [
-				"origins_se_rpg:wizards_fire_breath"
+				"origins_se_example:wizards_fire_breath"
 			]
 		}
 	]
