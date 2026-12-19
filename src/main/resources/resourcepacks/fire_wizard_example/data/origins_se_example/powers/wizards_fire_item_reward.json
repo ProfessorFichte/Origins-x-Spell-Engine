@@ -1,0 +1,12 @@
+{
+	"type": "apoli:action_on_callback",
+	"name": "Fire Wizard's Gift",
+	"description": "Grants Fire Stones when you choose this class.",
+	"entity_action_gained": {
+		"type": "apoli:give",
+		"stack": {
+			"item": "runes:fire_stone",
+			"amount": 32
+		}
+	}
+}

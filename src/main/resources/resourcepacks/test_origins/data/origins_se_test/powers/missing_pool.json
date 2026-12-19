@@ -1,0 +1,8 @@
+{
+	"type": "origins_se:spell_pool_access",
+	"name": "Missing Pool",
+	"description": "Grants nothing, the pool doesn't exist.",
+	"provide_spell_pool": {
+		"spell_pool": "origins_se_test:does_not_exist"
+	}
+}

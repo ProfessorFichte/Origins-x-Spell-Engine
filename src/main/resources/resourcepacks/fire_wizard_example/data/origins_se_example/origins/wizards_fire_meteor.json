@@ -1,0 +1,13 @@
+{
+	"powers": [
+		"origins_se_example:wizards_fire_meteor_spell"
+	],
+	"icon": {
+		"item": "wizards:staff_fire"
+	},
+	"order": 0,
+	"impact": 0,
+	"unchoosable": false,
+	"name": "Meteor Strike",
+	"description": "Call down fiery meteors upon your foes."
+}

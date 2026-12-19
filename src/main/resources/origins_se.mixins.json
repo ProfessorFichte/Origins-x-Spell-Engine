@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"package": "com.origins_se.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"SpellContainerHelperMixin"
+	],
+	"client": [
+		"OriginDisplayScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"type": "origins_se:spell_access",
+	"name": "Fire Meteor Spell",
+	"description": "Grants access to the Fire Meteor spell.",
+	"provide_spell": {
+		"spell_id": "wizards:fire_meteor"
+	}
+}

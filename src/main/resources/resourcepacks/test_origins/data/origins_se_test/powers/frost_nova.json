@@ -1,0 +1,8 @@
+{
+	"type": "origins_se:spell_access",
+	"name": "Frost Nova",
+	"description": "Grants the Frost Nova spell.",
+	"provide_spell": {
+		"spell_id": "wizards:frost_nova"
+	}
+}

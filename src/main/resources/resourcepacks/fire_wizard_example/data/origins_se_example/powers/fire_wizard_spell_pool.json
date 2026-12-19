@@ -1,0 +1,8 @@
+{
+	"type": "origins_se:spell_pool_access",
+	"name": "Fire Wizard Spells",
+	"description": "Grants access to the fire wizard's spell pool.",
+	"provide_spell_pool": {
+		"spell_pool": "wizards:fire"
+	}
+}

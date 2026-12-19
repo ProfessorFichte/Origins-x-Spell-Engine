@@ -1,0 +1,8 @@
+{
+	"type": "origins_se:spell_pool_access",
+	"name": "Arcane Spells",
+	"description": "Grants every arcane spell.",
+	"provide_spell_pool": {
+		"spell_pool": "wizards:arcane"
+	}
+}
