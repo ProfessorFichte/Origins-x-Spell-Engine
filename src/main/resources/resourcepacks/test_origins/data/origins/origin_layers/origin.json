@@ -1,0 +1,9 @@
+{
+	"replace": false,
+	"origins": [
+		"origins_se_test:single_spell",
+		"origins_se_test:spell_pool",
+		"origins_se_test:conditioned_spell",
+		"origins_se_test:missing_pool"
+	]
+}

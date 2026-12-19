@@ -1,0 +1,12 @@
+{
+	"powers": [
+		"origins_se_test:frost_nova"
+	],
+	"icon": {
+		"item": "wizards:wand_frost"
+	},
+	"order": 100,
+	"impact": 0,
+	"name": "Test: Single Spell",
+	"description": "Grants only Frost Nova."
+}

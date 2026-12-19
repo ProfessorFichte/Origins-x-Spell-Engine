@@ -1,0 +1,12 @@
+{
+	"powers": [
+		"origins_se_test:arcane_pool"
+	],
+	"icon": {
+		"item": "wizards:staff_arcane"
+	},
+	"order": 101,
+	"impact": 0,
+	"name": "Test: Spell Pool",
+	"description": "Grants every arcane spell of Wizards."
+}

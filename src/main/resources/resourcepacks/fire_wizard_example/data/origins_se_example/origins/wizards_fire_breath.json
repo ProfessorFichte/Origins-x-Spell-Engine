@@ -1,0 +1,13 @@
+{
+	"powers": [
+		"origins_se_example:wizards_fire_breath_spell"
+	],
+	"icon": {
+		"item": "wizards:wand_fire"
+	},
+	"order": 0,
+	"impact": 0,
+	"unchoosable": false,
+	"name": "Fire Breath",
+	"description": "Burn enemies with your hot breath."
+}

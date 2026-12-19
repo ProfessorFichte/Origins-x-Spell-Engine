@@ -1,0 +1,12 @@
+{
+	"powers": [
+		"origins_se_test:missing_pool"
+	],
+	"icon": {
+		"item": "minecraft:barrier"
+	},
+	"order": 103,
+	"impact": 0,
+	"name": "Test: Missing Pool",
+	"description": "Points to a spell pool that doesn't exist. Should grant nothing and log one warning."
+}

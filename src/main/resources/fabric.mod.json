@@ -1,0 +1,50 @@
+{
+	"schemaVersion": 1,
+	"id": "origins_se",
+	"version": "${version}",
+	"name": "Origins x Spell Engine (RPG Series Tweaks)",
+	"description": "Adds Origins power types that grant players access to Spell Engine spells and spell pools.",
+	"authors": [
+		"Fichte"
+	],
+	"contact": {
+		"homepage": "https://github.com/ProfessorFichte/Origins-x-Spell-Engine",
+		"sources": "https://github.com/ProfessorFichte/Origins-x-Spell-Engine",
+		"issues": "https://github.com/ProfessorFichte/Origins-x-Spell-Engine/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/origins_se/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.origins_se.OriginsXSpellEngine"
+		],
+		"client": [
+			"com.origins_se.client.OriginsXSpellEngineClient"
+		],
+		"fabric-datagen": [
+			"com.origins_se.client.OriginsXSpellEngineDataGenerator"
+		]
+	},
+	"mixins": [
+		"origins_se.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.5",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*",
+		"spell_engine": ">=1.10.10 <1.11",
+		"spell_power": ">=1.6.0 <2.0.0",
+		"apoli": ">=2.9.2",
+		"origins": ">=1.10.2"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/AShKd5XrTu",
+				"modmenu.kofi": "https://ko-fi.com/fichteee"
+			}
+		}
+	}
+}

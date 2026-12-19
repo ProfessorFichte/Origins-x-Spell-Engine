@@ -1,0 +1,12 @@
+{
+	"powers": [
+		"origins_se_test:sneak_frost_shield"
+	],
+	"icon": {
+		"item": "wizards:frost_robe_head"
+	},
+	"order": 102,
+	"impact": 0,
+	"name": "Test: Conditioned Spell",
+	"description": "Grants Frost Shield only while sneaking."
+}
