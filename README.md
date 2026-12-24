@@ -91,7 +91,7 @@ The second built-in pack is "Origins x Spell Engine Test Origins" (`origins_se:t
 ### For Developers
 
 ```gradle
-modImplementation("maven.modrinth:origins-x-spell-engine:1.0.0+1.20.1-fabric") {
+modImplementation("maven.modrinth:origins-x-spell-engine:1.0.1+1.20.1-fabric") {
     transitive = false
 }
 ```
