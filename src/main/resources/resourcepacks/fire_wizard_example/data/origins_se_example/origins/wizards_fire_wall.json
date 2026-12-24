@@ -3,7 +3,12 @@
 		"origins_se_example:wizards_fire_wall_spell"
 	],
 	"icon": {
-		"id": "wizards:staff_netherite_fire"
+		"id": "wizards:staff_netherite_fire",
+		"components": {
+			"minecraft:custom_data": {
+				"origins_se:spell_icon": "wizards:fire_wall"
+			}
+		}
 	},
 	"order": 1,
 	"impact": 0,

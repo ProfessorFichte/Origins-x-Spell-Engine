@@ -3,6 +3,7 @@
 	"package": "com.origins_se.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"DrawContextMixin",
 		"OriginDisplayScreenMixin"
 	],
 	"injectors": {

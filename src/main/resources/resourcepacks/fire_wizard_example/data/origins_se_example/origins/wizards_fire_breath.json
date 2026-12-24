@@ -3,7 +3,12 @@
 		"origins_se_example:wizards_fire_breath_spell"
 	],
 	"icon": {
-		"id": "wizards:wand_fire"
+		"id": "wizards:wand_fire",
+		"components": {
+			"minecraft:custom_data": {
+				"origins_se:spell_icon": "wizards:fire_breath"
+			}
+		}
 	},
 	"order": 0,
 	"impact": 0,

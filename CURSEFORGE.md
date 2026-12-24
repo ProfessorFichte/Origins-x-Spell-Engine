@@ -31,6 +31,7 @@ Origins x Spell Engine is an add-on for datapack and modpack makers. It adds two
 * Granted spells appear when the power is gained and disappear when it is lost (origin change, class change, etc.)
 * Passive spells work right away; active spells need a casting item (staff, wand) in the main hand
 * The origin screen shows the granted spells as icon badges with the Spell Engine tooltip
+* An origin can use the icon of any spell as its own icon
 
 <div align="center" style="text-align:center">
 <img src="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/blob/1.21.1/.media/images/spell_providing_origin.png?raw=true" alt="Origin screen with spell icon badges">
@@ -54,9 +55,29 @@ Origins x Spell Engine is an add-on for datapack and modpack makers. It adds two
 Both accept a normal `condition`. A missing spell tag grants nothing and logs a warning.
 
 
+### Spell Icons
+
+An origin can show the icon of a spell instead of an item. Add `origins_se:spell_icon` to the custom data of the icon:
+
+```json
+"icon": {
+  "id": "wizards:staff_fire",
+  "components": {
+    "minecraft:custom_data": {
+      "origins_se:spell_icon": "wizards:fire_meteor"
+    }
+  }
+}
+```
+
+The item is the fallback. It shows up when the spell has no icon texture.
+
+
 ### Example Datapack
 
 If you need guidance, for creating your own origin with a spell, here is an example datapack: <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/tree/1.21.1/src/main/resources/resourcepacks/fire_wizard_example">Fire Wizard Example</a>
+
+The pack is built into the mod and disabled by default. Turn it on when you create the world under "Data Packs" ("Fire Wizard Example"), or with `/datapack enable "origins_se:fire_wizard_example"`.
 
 ### For Developers
 
