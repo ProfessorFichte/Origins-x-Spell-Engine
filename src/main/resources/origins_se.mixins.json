@@ -6,6 +6,7 @@
 		"SpellContainerHelperMixin"
 	],
 	"client": [
+		"DrawContextMixin",
 		"OriginDisplayScreenMixin"
 	],
 	"injectors": {

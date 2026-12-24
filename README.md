@@ -18,6 +18,7 @@ This file is for Spell Engine 0.15.x (legacy 1.20.1).
 <tr><td><b>Fabric API</b></td><td><a href="https://www.curseforge.com/minecraft/mc-mods/fabric-api"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/fabric-api"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 <tr><td><b>Origins</b> </td><td><a href="https://www.curseforge.com/minecraft/mc-mods/origins"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/origins"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 <tr><td><b>Spell Engine</b> </td><td><a href="https://www.curseforge.com/minecraft/mc-mods/spell-engine"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/spell-engine"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
+<tr><td><b>Spell Power</b></td><td><a href="https://www.curseforge.com/minecraft/mc-mods/spell-power"><img src="https://img.shields.io/badge/-CurseForge-F16436?style=flat-square&logo=curseforge&logoColor=white" alt="CurseForge"></a> <a href="https://modrinth.com/mod/spell-power"><img src="https://img.shields.io/badge/-Modrinth-00AF5C?style=flat-square&logo=modrinth&logoColor=white" alt="Modrinth"></a></td></tr>
 </tbody></table>
 
 ### Highly Recommended
@@ -41,6 +42,7 @@ Origins x Spell Engine is an add-on for datapack and modpack makers. It adds two
 * Granted spells appear when the power is gained and disappear when it is lost (origin change, class change, etc.)
 * Granted spells need a matching casting item in the main hand: a bow or crossbow for archery spells, a staff, wand or melee weapon for all others
 * The origin screen shows the granted spells as icon badges with the Spell Engine tooltip
+* An origin can use the icon of any spell as its own icon
 
 <div align="center" style="text-align:center">
 <img src="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/blob/1.21.1/.media/images/spell_providing_origin.png?raw=true" alt="Origin screen with spell icon badges">
@@ -64,13 +66,27 @@ Origins x Spell Engine is an add-on for datapack and modpack makers. It adds two
 Both accept a normal `condition`. A missing or empty spell pool grants nothing and logs a warning.
 
 
+### Spell Icons
+
+An origin can show the icon of a spell instead of an item. Add `origins_se:spell_icon` to the tag of the icon:
+
+```json
+"icon": {
+  "item": "wizards:staff_fire",
+  "tag": "{\"origins_se:spell_icon\":\"wizards:fire_meteor\"}"
+}
+```
+
+The item is the fallback. It shows up when the spell has no icon texture.
+
+
 ### Example Datapack
 
-If you need guidance, for creating your own origin with a spell, here is an example datapack: <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/tree/1.20.1-legacy/src/main/resources/resourcepacks/fire_wizard_example">Fire Wizard Example</a>
+If you need guidance, for creating your own origin with a spell, here is an example datapack: <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/tree/legacy/1.20.1/src/main/resources/resourcepacks/fire_wizard_example">Fire Wizard Example</a>
 
 The pack is built into the mod and disabled by default. Turn it on when you create the world under "Data Packs" ("Fire Wizard Example"), or with `/datapack enable "origins_se:fire_wizard_example"`. It needs Wizards and Runes.
 
-The second built-in pack is "Origins x Spell Engine Test Origins" (`origins_se:test_origins`). It is disabled by default. Turn it on when you create the world under "Data Packs", or with `/datapack enable "origins_se:test_origins"`. It adds four test origins to the normal origin layer: "Test: Single Spell" grants Frost Nova, "Test: Spell Pool" grants all Arcane spells, "Test: Conditioned Spell" grants Frost Shield only while sneaking, and "Test: Missing Pool" points to a spell pool that does not exist, so it grants nothing and writes a warning to the log. It needs Wizards. Source: <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/tree/1.20.1-legacy/src/main/resources/resourcepacks/test_origins">Test Origins</a>
+The second built-in pack is "Origins x Spell Engine Test Origins" (`origins_se:test_origins`). It is disabled by default. Turn it on when you create the world under "Data Packs", or with `/datapack enable "origins_se:test_origins"`. It adds four test origins to the normal origin layer: "Test: Single Spell" grants Frost Nova, "Test: Spell Pool" grants all Arcane spells, "Test: Conditioned Spell" grants Frost Shield only while sneaking, and "Test: Missing Pool" points to a spell pool that does not exist, so it grants nothing and writes a warning to the log. It needs Wizards. Source: <a href="https://github.com/ProfessorFichte/Origins-x-Spell-Engine/tree/legacy/1.20.1/src/main/resources/resourcepacks/test_origins">Test Origins</a>
 
 ### For Developers
 
