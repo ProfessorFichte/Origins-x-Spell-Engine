@@ -82,7 +82,7 @@ The pack is built into the mod and disabled by default. Turn it on when you crea
 ### For Developers
 
 ```gradle
-modImplementation("maven.modrinth:origins-x-spell-engine:1.0.0+1.21.1-fabric") {
+modImplementation("maven.modrinth:origins-x-spell-engine:1.0.1+1.21.1-fabric") {
     transitive = false
 }
 ```
