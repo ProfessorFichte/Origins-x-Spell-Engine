@@ -3,7 +3,8 @@
 		"origins_se_example:wizards_fire_meteor_spell"
 	],
 	"icon": {
-		"item": "wizards:staff_fire"
+		"item": "wizards:staff_fire",
+		"tag": "{\"origins_se:spell_icon\":\"wizards:fire_meteor\"}"
 	},
 	"order": 0,
 	"impact": 0,

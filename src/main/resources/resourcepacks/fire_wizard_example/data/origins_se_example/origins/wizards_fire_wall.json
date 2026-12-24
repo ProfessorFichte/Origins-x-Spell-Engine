@@ -3,7 +3,8 @@
 		"origins_se_example:wizards_fire_wall_spell"
 	],
 	"icon": {
-		"item": "wizards:staff_netherite_fire"
+		"item": "wizards:staff_netherite_fire",
+		"tag": "{\"origins_se:spell_icon\":\"wizards:fire_wall\"}"
 	},
 	"order": 1,
 	"impact": 0,

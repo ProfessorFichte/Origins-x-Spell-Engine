@@ -155,7 +155,7 @@ publishMods {
 		client = true
 		server = true
 		changelogType = "markdown"
-		requires("origins", "spell-engine", "fabric-api")
+		requires("fabric-api", "origins", "spell-engine", "spell-power")
 	}
 
 	modrinth {
@@ -163,9 +163,10 @@ publishMods {
 		projectId = providers.environmentVariable("MODRINTH_PROJECT_ID").orElse(providers.environmentVariable("MODRINTH_PROJECT_RAW_ID"))
 		accessToken = providers.environmentVariable("MODRINTH_API_KEY")
 		minecraftVersions.add(project.minecraft_version)
+		requires { slug = "fabric-api" }
 		requires { slug = "origins" }
 		requires { slug = "spell-engine" }
-		requires { slug = "fabric-api" }
+		requires { slug = "spell-power" }
 	}
 
 	github {
